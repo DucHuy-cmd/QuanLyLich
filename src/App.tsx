@@ -13,7 +13,6 @@ import {
   EyeOff,
   Flame,
   GraduationCap,
-  History,
   Settings,
   Sparkles,
   Timer,
@@ -293,12 +292,12 @@ export function App() {
   };
 
   const visibleBlocks = useMemo(() => {
-    return selectedDay.blocks.filter((b) => (state.settings.hideRoutine ? b.subject !== 'ROUTINE' : true));
-  }, [selectedDay, state.settings.hideRoutine]);
-
-  const dayStudyBlocks = selectedDay.blocks.filter((b) => b.subject !== 'ROUTINE');
-  const dayStudyDone = dayStudyBlocks.filter((b) => state.tasks[b.id]?.status === 'done').length;
-  const dayPct = dayStudyBlocks.length > 0 ? Math.round((dayStudyDone / dayStudyBlocks.length) * 100) : 0;
+    return selectedDay.blocks.filter((b) => {
+      if (currentBlock && b.id === currentBlock.id) return false;
+      if (state.settings.hideRoutine && b.subject === 'ROUTINE') return false;
+      return true;
+    });
+  }, [selectedDay, state.settings.hideRoutine, currentBlock]);
 
   const overallStudyBlocks = ALL_BLOCKS.filter((b) => b.subject !== 'ROUTINE');
   const overallDone = overallStudyBlocks.filter((b) => state.tasks[b.id]?.status === 'done').length;
@@ -380,48 +379,111 @@ export function App() {
           </div>
         </div>
 
-        {/* Nav Tabs */}
-        <div className="mx-auto flex max-w-6xl items-center gap-1 px-4 pb-2.5">
-          <button
-            onClick={() => setActiveTab('today')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              activeTab === 'today'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-            }`}
-          >
-            <Clock className="h-3.5 w-3.5" />
-            Lịch Theo Ngày
-          </button>
+        {/* Nav Tabs + Compact Day Controls */}
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 pb-2.5">
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setActiveTab('today')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                activeTab === 'today'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+              }`}
+            >
+              <Clock className="h-3.5 w-3.5" />
+              Lịch Theo Ngày
+            </button>
 
-          <button
-            onClick={() => setActiveTab('roadmap')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              activeTab === 'roadmap'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-            }`}
-          >
-            <CalendarDays className="h-3.5 w-3.5" />
-            Lộ Trình 36 Ngày
-          </button>
+            <button
+              onClick={() => setActiveTab('roadmap')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                activeTab === 'roadmap'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+              }`}
+            >
+              <CalendarDays className="h-3.5 w-3.5" />
+              Lộ Trình 36 Ngày
+            </button>
 
-          <button
-            onClick={() => setActiveTab('vault')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-              activeTab === 'vault'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
-            }`}
-          >
-            <BookMarked className="h-3.5 w-3.5" />
-            Tiến Độ & Lỗi Sai
-            {(postponedCount > 0 || unresolvedMistakesCount > 0) && (
-              <span className="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
-                {postponedCount + unresolvedMistakesCount}
+            <button
+              onClick={() => setActiveTab('vault')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                activeTab === 'vault'
+                  ? 'bg-indigo-600 text-white'
+                  : 'text-slate-400 hover:bg-slate-900 hover:text-slate-200'
+              }`}
+            >
+              <BookMarked className="h-3.5 w-3.5" />
+              Tiến Độ & Lỗi Sai
+              {(postponedCount > 0 || unresolvedMistakesCount > 0) && (
+                <span className="ml-1 rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                  {postponedCount + unresolvedMistakesCount}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {activeTab === 'today' && (
+            <div className="flex items-center gap-1.5 text-xs">
+              <button
+                onClick={() =>
+                  currentDayIndex > 0 && setSelectedDate(SCHEDULE_DAYS[currentDayIndex - 1].date)
+                }
+                disabled={currentDayIndex <= 0}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-900 hover:text-white disabled:opacity-30"
+                title="Ngày trước"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <span className="min-w-[68px] text-center font-semibold text-slate-200">
+                {selectedDay.dayLabel}
               </span>
-            )}
-          </button>
+              <button
+                onClick={() =>
+                  currentDayIndex < SCHEDULE_DAYS.length - 1 &&
+                  setSelectedDate(SCHEDULE_DAYS[currentDayIndex + 1].date)
+                }
+                disabled={currentDayIndex >= SCHEDULE_DAYS.length - 1}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-900 hover:text-white disabled:opacity-30"
+                title="Ngày sau"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+
+              {selectedDay.date !== todayStr && SCHEDULE_DAYS.some((d) => d.date === todayStr) && (
+                <button
+                  onClick={() => setSelectedDate(todayStr)}
+                  className="ml-1 rounded-lg bg-indigo-500/15 px-2.5 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-500/25"
+                >
+                  Hôm nay
+                </button>
+              )}
+
+              <button
+                onClick={() =>
+                  setState((prev) => ({
+                    ...prev,
+                    settings: { ...prev.settings, hideRoutine: !prev.settings.hideRoutine },
+                  }))
+                }
+                className="ml-1 inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                title={state.settings.hideRoutine ? 'Hiện ăn/ngủ' : 'Ẩn ăn/ngủ'}
+              >
+                {state.settings.hideRoutine ? (
+                  <>
+                    <Eye className="h-3.5 w-3.5 text-indigo-400" />
+                    <span>Hiện ăn/ngủ</span>
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="h-3.5 w-3.5" />
+                    <span>Ẩn ăn/ngủ</span>
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
@@ -500,107 +562,6 @@ export function App() {
                 </div>
               </section>
             )}
-
-            {/* Day Switcher & Controls */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() =>
-                      currentDayIndex > 0 && setSelectedDate(SCHEDULE_DAYS[currentDayIndex - 1].date)
-                    }
-                    disabled={currentDayIndex <= 0}
-                    className="rounded-xl border border-slate-700 bg-slate-950 p-2 text-slate-300 hover:bg-slate-800 disabled:opacity-30"
-                    title="Ngày trước"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-base font-bold text-white sm:text-lg">{selectedDay.dayLabel}</h2>
-                    <span className="rounded-md bg-indigo-500/20 px-2 py-0.5 text-xs font-semibold text-indigo-300">
-                      {selectedDay.focusLabel}
-                    </span>
-                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">
-                      Chặng {selectedDay.phaseId}
-                    </span>
-                    {selectedDay.date === todayStr && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                        Hôm nay
-                      </span>
-                    )}
-                  </div>
-
-                  <button
-                    onClick={() =>
-                      currentDayIndex < SCHEDULE_DAYS.length - 1 &&
-                      setSelectedDate(SCHEDULE_DAYS[currentDayIndex + 1].date)
-                    }
-                    disabled={currentDayIndex >= SCHEDULE_DAYS.length - 1}
-                    className="rounded-xl border border-slate-700 bg-slate-950 p-2 text-slate-300 hover:bg-slate-800 disabled:opacity-30"
-                    title="Ngày sau"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {selectedDay.date !== todayStr && SCHEDULE_DAYS.some((d) => d.date === todayStr) && (
-                    <button
-                      onClick={() => setSelectedDate(todayStr)}
-                      className="rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-semibold text-indigo-300 hover:bg-indigo-500/25"
-                    >
-                      Về hôm nay
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() =>
-                      setState((prev) => ({
-                        ...prev,
-                        settings: { ...prev.settings, hideRoutine: !prev.settings.hideRoutine },
-                      }))
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
-                  >
-                    {state.settings.hideRoutine ? (
-                      <>
-                        <Eye className="h-3.5 w-3.5 text-indigo-400" />
-                        Đang ẩn sinh hoạt
-                      </>
-                    ) : (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5 text-slate-400" />
-                        Ẩn ăn/ngủ
-                      </>
-                    )}
-                  </button>
-
-                  {postponedCount > 0 && (
-                    <button
-                      onClick={() => setActiveTab('vault')}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/25"
-                    >
-                      <History className="h-3.5 w-3.5" />
-                      {postponedCount} việc cần bù
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Day Progress */}
-              <div className="mt-4 flex items-center gap-3">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300"
-                    style={{ width: `${dayPct}%` }}
-                  />
-                </div>
-                <span className="text-xs font-semibold text-slate-300">
-                  {dayStudyDone}/{dayStudyBlocks.length} việc chính ({dayPct}%)
-                </span>
-              </div>
-            </section>
 
             {/* 3 Sessions Timeline */}
             <div className="space-y-6">
