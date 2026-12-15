@@ -1,0 +1,18 @@
+{
+  "name": "Lịch Ôn Thi HK1 — UTC2",
+  "short_name": "Ôn Thi HK1",
+  "description": "Quản lý lịch ôn thi 5 học phần, nhắc nhở đa kênh, bấm giờ giải đề và sổ tay lỗi sai.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
