@@ -38,7 +38,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const SESSION_LABELS: Record<SessionPeriod, { title: string; range: string }> = {
-  morning: { title: 'Buổi Sáng', range: '05h30 – 11h30' },
+  morning: { title: 'Buổi Sáng', range: '06h00 – 11h30' },
   afternoon: { title: 'Trưa & Chiều', range: '11h30 – 18h00' },
   evening: { title: 'Buổi Tối', range: '18h00 – 22h30' },
 };
