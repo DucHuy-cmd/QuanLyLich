@@ -24,7 +24,7 @@ import { RoadmapView } from './components/RoadmapView';
 import { SettingsModal } from './components/SettingsModal';
 import { TaskCard } from './components/TaskCard';
 import { TickNoteModal } from './components/TickNoteModal';
-import { ALL_BLOCKS, EXAMS, PHASES, SCHEDULE_DAYS, STUDENT_INFO, SUBJECT_META } from './data/schedule';
+import { ALL_BLOCKS, EXAMS, SCHEDULE_DAYS, SUBJECT_META } from './data/schedule';
 import type { AppPersistedState, MistakeEntry, ReminderSettings, SessionPeriod, TaskBlock } from './types';
 import { downloadIcsFile } from './utils/ics';
 import { playChime, showBrowserNotification } from './utils/notifications';
@@ -158,7 +158,6 @@ export function App() {
 
   const currentDayIndex = SCHEDULE_DAYS.findIndex((d) => d.date === selectedDate);
   const selectedDay = SCHEDULE_DAYS[currentDayIndex >= 0 ? currentDayIndex : 0];
-  const selectedPhase = PHASES.find((p) => p.id === selectedDay.phaseId) ?? PHASES[0];
 
   const todayBlocks = useMemo(() => {
     const day = SCHEDULE_DAYS.find((d) => d.date === todayStr);
@@ -322,13 +321,14 @@ export function App() {
             </div>
             <div>
               <h1 className="text-sm font-bold text-white sm:text-base">
-                Lịch Ôn Thi HK1 — {STUDENT_INFO.name}
+                Lịch Ôn Thi
               </h1>
               <p className="text-[11px] text-slate-400">
-                {STUDENT_INFO.className} • MSSV {STUDENT_INFO.mssv} • Tiến độ tổng:{' '}
+                Tiến độ:{' '}
                 <strong className="text-emerald-400">
                   {overallDone}/{overallStudyBlocks.length}
-                </strong>
+                </strong>{' '}
+                việc
               </p>
             </div>
           </div>
@@ -516,19 +516,19 @@ export function App() {
                     <ChevronLeft className="h-4 w-4" />
                   </button>
 
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-base font-bold text-white sm:text-lg">{selectedDay.dayLabel}</h2>
-                      <span className="rounded-md bg-indigo-500/20 px-2 py-0.5 text-xs font-semibold text-indigo-300">
-                        {selectedDay.focusLabel}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-base font-bold text-white sm:text-lg">{selectedDay.dayLabel}</h2>
+                    <span className="rounded-md bg-indigo-500/20 px-2 py-0.5 text-xs font-semibold text-indigo-300">
+                      {selectedDay.focusLabel}
+                    </span>
+                    <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-400">
+                      Chặng {selectedDay.phaseId}
+                    </span>
+                    {selectedDay.date === todayStr && (
+                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                        Hôm nay
                       </span>
-                      {selectedDay.date === todayStr && (
-                        <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                          Hôm nay
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-xs text-slate-400">{selectedPhase.title}</p>
+                    )}
                   </div>
 
                   <button
