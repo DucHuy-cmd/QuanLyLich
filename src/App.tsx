@@ -403,7 +403,7 @@ export function App() {
               }`}
             >
               <CalendarDays className="h-3.5 w-3.5" />
-              Lộ Trình 36 Ngày
+              Lộ Trình 34 Ngày
             </button>
 
             <button

@@ -1,4 +1,4 @@
-# Lịch Ôn Thi HK1 — UTC2 Planner (15/12/2026 – 19/01/2027)
+# Lịch Ôn Thi HK1 — UTC2 Planner (17/12/2026 – 19/01/2027)
 
 Web App (PWA) quản lý lịch ôn thi cuối kỳ 5 học phần (Toán rời rạc, OOP, Tư tưởng Hồ Chí Minh, Thiết kế Web, Kiến trúc & tổ chức máy tính) cùng lịch Tiếng Anh và Gọi NY.
 

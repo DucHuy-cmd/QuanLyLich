@@ -120,7 +120,7 @@ export function MistakeVaultView({
                 </span>
                 <p className="mt-2 text-xs text-slate-400">
                   {cat === 'ENGLISH'
-                    ? 'Tối T3–T5–T7 (trừ 29/12–04/01) + 60p ôn bài giữa tuần'
+                    ? 'Tối T3–T5–T7 (nghỉ 31/12 & 02/01) + 60p/ngày + Full Test 450 (14/01)'
                     : '2 tiếng/ngày luân phiên tuần sáng/tối & bù tối ngày thi 07h00'}
                 </p>
                 <div className="mt-3 flex items-center justify-between text-xs text-slate-300">
