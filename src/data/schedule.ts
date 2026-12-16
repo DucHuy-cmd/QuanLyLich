@@ -241,7 +241,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '12:30', '17:15', 'Lên trường học chiều', 'ROUTINE', { isClass: true }],
     ['afternoon', '17:15', '18:30', 'Về phòng, ăn chiều', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-19', 'T7, 19/12', 1, 'Toán rời rạc', [
@@ -264,7 +265,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-21', 'T2, 21/12', 1, 'Thiết kế Web (Móng 2)', [
@@ -276,7 +278,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Hoàn tất BT T7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Tự code 1 trang đăng ký có validation JS', 'WEB'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-22', 'T3, 22/12', 1, 'Toán rời rạc', [
@@ -300,7 +303,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T3', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Làm bài tập tổng hợp Đồ thị & Cây', 'TRR'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-24', 'T5, 24/12', 1, 'Toán rời rạc', [
@@ -325,7 +329,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T5', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Chốt sổ tay công thức & khung mã giả', 'TRR', { isMistakeReview: true }],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-26', 'T7, 26/12', 1, 'Toán rời rạc', [
@@ -350,7 +355,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Luyện trình bày sạch tránh trừ điểm', 'TRR'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-28', 'T2, 28/12', 1, 'Toán rời rạc', [
@@ -386,7 +392,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T3', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2026-12-31', 'T5, 31/12', 2, 'OOP', [
@@ -397,7 +404,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – BT T3 + chép chính tả', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY (TA nghỉ)', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghỉ ngơi tối Tất niên & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Nghỉ ngơi tối Tất niên & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-01', 'T6, 01/01', 2, 'Tư tưởng HCM (Gạch khung)', [
@@ -408,7 +416,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Ôn từ vựng P1–2 & 5–6', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghỉ ngơi dịp Tết Dương lịch & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Nghỉ ngơi dịp Tết Dương lịch & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-02', 'T7, 02/01', 2, 'OOP', [
@@ -419,7 +428,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Chép chính tả P2–3', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY (TA nghỉ)', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-03', 'CN, 03/01', 2, 'OOP', [
@@ -430,7 +440,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Ôn từ vựng trước lớp', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Đọc sách giấy, chốt lịch tuần & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, chốt lịch tuần & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-04', 'T2, 04/01', 2, 'OOP', [
@@ -467,7 +478,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T3', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Tự nhẩm dàn ý 6 chương không nhìn tài liệu', 'TTHCM'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-07', 'T5, 07/01', 3, 'Tư tưởng HCM', [
@@ -493,7 +505,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T5', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY (bù cho sáng thi 7h00)', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Nghe audio TA nhắm mắt, đọc sách & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-09', 'T7, 09/01', 4, 'KTMT (Chuyên sâu 3)', [
@@ -518,7 +531,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA (Ôn Test) – Audio & bẫy P1–2', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Kiểm tra & sửa lỗi vỡ giao diện Responsive', 'WEB', { isMistakeReview: true }],
-    ['evening', '20:30', '22:00', 'Đóng sách – Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-11', 'T2, 11/01', 4, 'KTMT (Chuyên sâu 4)', [
@@ -529,7 +543,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA (Ôn Test) – Đọc câu hỏi P3–4', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY (tuần gọi tối)', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Đọc sách giấy, thư giãn & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, thư giãn & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-12', 'T3, 12/01', 4, 'Thiết kế Web', [
@@ -551,7 +566,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA (Ôn Test) – Bấm giờ P5–6 & P7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Đọc sách giấy, thư giãn & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Đọc sách giấy, thư giãn & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-14', 'T5, 14/01', 4, 'Thiết kế Web', [
@@ -599,7 +615,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
-    ['evening', '20:30', '22:00', 'Đóng sách – Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Giãn cơ, đọc sách giấy & ngủ', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-18', 'T2, 18/01', 5, 'KTMT', [
@@ -611,7 +628,8 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
     ['afternoon', '16:30', '17:30', 'TA – Hoàn tất BT T7', 'ENGLISH'],
     ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Tóm tắt toàn bộ công thức ra 2 mặt giấy A4', 'KTMT', { isMistakeReview: true }],
-    ['evening', '20:30', '22:00', 'Đóng sách – Thư giãn, chuẩn bị đồ thi & ngủ sớm', 'ROUTINE'],
+    ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
+    ['evening', '20:50', '22:00', 'Thư giãn, chuẩn bị đồ thi & ngủ sớm', 'ROUTINE'],
   ]),
 
   buildDay('2027-01-19', 'T3, 19/01', 5, 'KTMT (Về đích)', [
