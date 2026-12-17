@@ -79,7 +79,7 @@ export const PHASES: PhaseInfo[] = [
     title: 'Chặng 1: Toán Rời Rạc & Xây Móng Sớm KTMT, Thiết Kế Web',
     startDate: '2026-12-17',
     endDate: '2026-12-28',
-    note: 'Chiều Thứ Năm 17/12 nghỉ việc cá nhân. Tuần 17–20/12 gọi NY buổi tối và còn 2 buổi lên trường (chiều T6 18/12, sáng T7 19/12). Từ T2 21/12 chuyển sang gọi NY buổi sáng (07h00–08h30).',
+    note: 'Chiều Thứ Năm 17/12 nghỉ việc cá nhân. Tuần 17–20/12 gọi NY buổi tối và còn 1 buổi lên trường sáng T7 19/12 (chiều T6 18/12 học ở nhà). Từ T2 21/12 chuyển sang gọi NY buổi sáng (07h00–08h30).',
   },
   {
     id: 2,
@@ -234,12 +234,14 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2026-12-18', 'T6, 18/12', 1, 'Thiết kế Web (Móng 1)', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '10:15', 'Thẻ HTML5 ngữ nghĩa, Table, Form', 'WEB'],
-    ['morning', '10:15', '11:15', 'TA – Từ vựng & BT T5', 'ENGLISH'],
-    ['afternoon', '11:15', '12:30', 'Ăn trưa, nghỉ nhanh', 'ROUTINE'],
-    ['afternoon', '12:30', '17:15', 'Lên trường học chiều', 'ROUTINE', { isClass: true }],
-    ['afternoon', '17:15', '18:30', 'Về phòng, ăn chiều', 'ROUTINE'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Thẻ HTML5 ngữ nghĩa, Table, Form & input', 'WEB'],
+    ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
+    ['afternoon', '13:30', '16:30', 'Thực hành dựng trang HTML5, Table & Form hoàn chỉnh', 'WEB'],
+    ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T5', 'ENGLISH'],
+    ['afternoon', '17:30', '18:30', 'Ăn chiều & nghỉ', 'ROUTINE'],
     ['evening', '18:30', '20:30', 'Gọi NY', 'LOVER'],
     ['evening', '20:30', '20:50', 'Đóng sách vở, nhắm mắt nghe audio TOEIC Part 1–2', 'ENGLISH'],
     ['evening', '20:50', '22:00', 'Đọc sách giấy, giãn cơ & ngủ', 'ROUTINE'],
@@ -258,8 +260,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2026-12-20', 'CN, 20/12', 1, 'KTMT (Móng 2)', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Cổng logic, mạch tổ hợp (MUX, bộ cộng) & tập lệnh MIPS cơ bản', 'KTMT'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Cổng logic, mạch tổ hợp (MUX, bộ cộng) & tập lệnh MIPS cơ bản', 'KTMT'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Tổ chức bộ nhớ, Cache & ánh xạ trực tiếp', 'KTMT'],
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T7', 'ENGLISH'],
@@ -360,9 +364,11 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2026-12-28', 'T2, 28/12', 1, 'Toán rời rạc', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:00', 'Tổng rà soát nhẹ nhàng sổ tay công thức & mã giả', 'TRR'],
-    ['afternoon', '11:00', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Tổng rà soát nhẹ nhàng sổ tay công thức & mã giả', 'TRR'],
+    ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:00', 'Xem lại các lỗi hay nhầm dấu/điều kiện', 'TRR', { isMistakeReview: true }],
     ['afternoon', '16:00', '16:30', 'TA – Ôn từ vựng ngắn (30p)', 'ENGLISH'],
     ['afternoon', '16:30', '18:30', 'Nghỉ ngơi hoàn toàn & ăn chiều', 'ROUTINE'],
@@ -385,8 +391,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2026-12-30', 'T4, 30/12', 2, 'OOP', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Kế thừa đơn/đa mức, phạm vi truy cập & hàm tạo/hủy', 'OOP'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Kế thừa đơn/đa mức, phạm vi truy cập & hàm tạo/hủy', 'OOP'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Đa hình động, hàm ảo, thuần ảo & lớp trừu tượng', 'OOP'],
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T3', 'ENGLISH'],
@@ -397,8 +405,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2026-12-31', 'T5, 31/12', 2, 'OOP', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Nạp chồng toán tử (<<, >>, +, -, ==, =) chuẩn cú pháp', 'OOP'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Nạp chồng toán tử (<<, >>, +, -, ==, =) chuẩn cú pháp', 'OOP'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Con trỏ trong lớp, cấp phát động & sao chép sâu', 'OOP'],
     ['afternoon', '16:30', '17:30', 'TA – BT T3 + chép chính tả', 'ENGLISH'],
@@ -409,7 +419,9 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-01', 'T6, 01/01', 2, 'Tư tưởng HCM (Gạch khung)', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
     ['morning', '07:30', '11:30', 'Đọc đề cương Chương 1–3, gạch từ khóa & lập sơ đồ tư duy', 'TTHCM'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Đọc Chương 4–6, lập sơ đồ & note mốc lịch sử/tác phẩm', 'TTHCM'],
@@ -421,8 +433,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-02', 'T7, 02/01', 2, 'OOP', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Template, STL (vector), ngoại lệ & Giải đề OOP số 1', 'OOP', { isMockTest: true }],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Template, STL (vector), ngoại lệ & Giải đề OOP số 1', 'OOP', { isMockTest: true }],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Sửa kỹ lỗi đề 1 & làm câu hỏi lý thuyết ngắn', 'OOP', { isMistakeReview: true }],
     ['afternoon', '16:30', '17:30', 'TA – Chép chính tả P2–3', 'ENGLISH'],
@@ -433,8 +447,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-03', 'CN, 03/01', 2, 'OOP', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Giải đề thi OOP năm trước số 2 & số 3 (bấm giờ)', 'OOP', { isMockTest: true }],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Giải đề thi OOP năm trước số 2 & số 3 (bấm giờ)', 'OOP', { isMockTest: true }],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Tổng hợp khung code mẫu chuẩn (kế thừa, đa hình)', 'OOP', { isMistakeReview: true }],
     ['afternoon', '16:30', '17:30', 'TA – Ôn từ vựng trước lớp', 'ENGLISH'],
@@ -536,8 +552,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-11', 'T2, 11/01', 4, 'KTMT (Chuyên sâu 4)', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Bài tập chuyển đổi C sang MIPS/Assembly & tính địa chỉ', 'KTMT'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Bài tập chuyển đổi C sang MIPS/Assembly & tính địa chỉ', 'KTMT'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Bài tập bộ nhớ Cache (Tag/Index/Offset, Hit/Miss)', 'KTMT'],
     ['afternoon', '16:30', '17:30', 'TA (Ôn Test) – Đọc câu hỏi P3–4', 'ENGLISH'],
@@ -548,8 +566,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-12', 'T3, 12/01', 4, 'Thiết kế Web', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'JS: thao tác DOM, bắt sự kiện, xử lý mảng/chuỗi', 'WEB'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'JS: thao tác DOM, bắt sự kiện, xử lý mảng/chuỗi', 'WEB'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '17:00', 'Luyện Form Validation bằng JS & Regex', 'WEB'],
     ['afternoon', '17:00', '18:00', 'Ăn chiều sớm', 'ROUTINE'],
@@ -559,8 +579,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-13', 'T4, 13/01', 4, 'Thiết kế Web', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Giải đề thi thử Thiết kế Web số 1 (code sạch)', 'WEB', { isMockTest: true }],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Giải đề thi thử Thiết kế Web số 1 (code sạch)', 'WEB', { isMockTest: true }],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Sửa đề 1 + ôn lý thuyết HTTP, client-server', 'WEB', { isMistakeReview: true }],
     ['afternoon', '16:30', '17:30', 'TA (Ôn Test) – Bấm giờ P5–6 & P7', 'ENGLISH'],
@@ -571,8 +593,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-14', 'T5, 14/01', 4, 'Thiết kế Web', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Giải đề thi thử Thiết kế Web số 2 (bấm giờ)', 'WEB', { isMockTest: true }],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Giải đề thi thử Thiết kế Web số 2 (bấm giờ)', 'WEB', { isMockTest: true }],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:00', 'Sửa đề 2 + luyện đoạn code JS hay gặp', 'WEB', { isMistakeReview: true }],
     ['afternoon', '16:00', '16:30', 'TA – Chiến thuật chia giờ Test', 'ENGLISH'],
@@ -583,8 +607,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-15', 'T6, 15/01', 4, 'Thiết kế Web', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Tổng ôn toàn bộ thẻ HTML, thuộc tính CSS & hàm JS', 'WEB'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Tổng ôn toàn bộ thẻ HTML, thuộc tính CSS & hàm JS', 'WEB'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:00', 'Rà soát sổ tay lỗi sai lần cuối', 'WEB', { isMistakeReview: true }],
     ['afternoon', '16:00', '16:30', 'TA – Ôn từ vựng ngắn (30p)', 'ENGLISH'],
@@ -608,8 +634,10 @@ export const SCHEDULE_DAYS: DaySchedule[] = [
   ]),
 
   buildDay('2027-01-17', 'CN, 17/01', 5, 'KTMT', [
-    ['morning', '06:00', '07:00', 'Ăn sáng, VSCN', 'ROUTINE'],
-    ['morning', '07:00', '11:30', 'Đường dữ liệu Datapath, tín hiệu điều khiển & Pipeline', 'KTMT'],
+    ['morning', '06:00', '06:15', 'Tập thể dục', 'ROUTINE'],
+    ['morning', '06:15', '07:20', 'Ăn sáng, VSCN', 'ROUTINE'],
+    ['morning', '07:20', '07:30', 'Vào bàn nghe bài nhạc', 'ROUTINE'],
+    ['morning', '07:30', '11:30', 'Đường dữ liệu Datapath, tín hiệu điều khiển & Pipeline', 'KTMT'],
     ['afternoon', '11:30', '13:30', 'Ăn trưa & ngủ trưa', 'ROUTINE'],
     ['afternoon', '13:30', '16:30', 'Xung đột dữ liệu (Forwarding, Stall) & rẽ nhánh', 'KTMT'],
     ['afternoon', '16:30', '17:30', 'TA – Từ vựng & BT T7', 'ENGLISH'],
